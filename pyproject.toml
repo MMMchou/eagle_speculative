@@ -1,0 +1,43 @@
+[project]
+name = "eagle-speculative"
+version = "0.1.0"
+description = "EAGLE-3 speculative decoding training and inference for multimodal VL models"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.0",
+    "transformers>=4.45",
+    "pandas",
+    "pyarrow",
+    "openpyxl",
+    "Pillow",
+    "pyyaml",
+    "tqdm",
+    "qwen-vl-utils",
+]
+
+[project.optional-dependencies]
+train = [
+    "deepspeed",
+    "wandb",
+]
+serve-sglang = [
+    "sglang[all]",
+]
+serve-vllm = [
+    "vllm",
+]
+bench = [
+    "openai",
+    "aiohttp",
+]
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# ── uv 配置 ──
+[tool.uv]
+index-url = "https://mirrors.aliyun.com/pypi/simple/"

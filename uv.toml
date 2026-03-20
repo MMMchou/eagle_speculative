@@ -1,0 +1,10 @@
+# uv 全局配置 (项目级)
+# 文档: https://docs.astral.sh/uv/reference/settings/
+
+index-url = "https://mirrors.aliyun.com/pypi/simple/"
+
+# 备用镜像源 (阿里云主源不可用时回退)
+extra-index-url = [
+    "https://pypi.tuna.tsinghua.edu.cn/simple/",
+    "https://pypi.org/simple/",
+]
